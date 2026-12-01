@@ -209,7 +209,7 @@ Then STOP and wait. If the user asks for changes, edit the plain recap, re-run t
 - one final commit and push of the short texts, metadata and clean transcript listed in Step 10
 - adding the clean transcript to the Quily chatbot repo and ingesting it, as described in Step 9
 
-It does not cover posting on X, Discord or Telegram, or committing any other file. If a step fails, stop and report the error. Do not improvise a workaround and do not retry a publish blindly: check whether it took effect first.
+It does not cover posting on X, Discord or Telegram, committing any other file, or the Quily doc edits of Step 11 (those have their own approval). If a step fails, stop and report the error. Do not improvise a workaround and do not retry a publish blindly: check whether it took effect first.
 
 ## Step 6: Publish the Full Recap on GitHub
 
@@ -346,3 +346,42 @@ Then show the user, ready to copy:
 List what is still manual:
 1. Post the tweet on X.
 2. After the stream video is on X, add its link to the `▶️ Watch it on X:` line of `_recap_short.md` before posting on Discord and Telegram.
+
+Then go straight on to Step 11.
+
+## Step 11: Update Older Quily Docs With What the Stream Changed
+
+A new stream can add information to older docs, or make them wrong: a feature that was "coming soon" has launched, a number changed, a plan was dropped. Nothing else in the pipeline looks backwards, so this step does. **Approval mode: A** (the user decided on 2026-12-01). Propose every edit and wait for the user's go-ahead before changing anything. The user may later switch this step to automatic once it has proven reliable; until this line says otherwise, always ask.
+
+### What may be touched
+
+| Folder in `../quily-chatbot/docs/` | Rule |
+|---|---|
+| `custom/` | Editable. Add the new information or correct the obsolete statement. |
+| `transcriptions/` (older streams) | Never rewrite: they record what was said at the time. When one is now wrong, add a short dated note right under the affected section heading: `> **Update (YYYY-MM-DD):** <what changed>, per the <date> livestream.` |
+| `quilibrium-official/` | **Never touch**, even if obsolete. It is a mirror of docs.quilibrium.com, overwritten daily. Only mention the conflict in the report. |
+| `discord/` | Never touch (automated scrape). Only mention the conflict in the report. |
+
+### 11a. Find candidates
+
+1. From `_transcript_clean.md`, list the checkable facts: version numbers, network stats, launch and release dates, feature status (live, coming, dropped), prices, supported chains or runtimes, design decisions, people and roles.
+2. For each fact, search `docs/custom/` and `docs/transcriptions/` (excluding the new file) for the same topic, with Grep on the names and key terms, not only on the exact wording.
+3. Read each hit in context and classify it:
+   - **contradicted**: the old text states something the new stream says is no longer true
+   - **outdated framing**: the old text calls "upcoming" something that is now live, or gives a stat or status that the stream updates
+   - **new info**: a custom doc covers the topic but lacks a substantive new fact from the stream
+   - **fine**: no change needed (do not list these)
+4. A difference is only a contradiction when the stream is clearly about the same thing. Cassie's plans are not facts: "coming this week" does not make a doc that says "not live yet" wrong. When unsure, list it as a question, not an edit.
+
+### 11b. Propose
+
+Show the user one table: file, class, the old sentence (quoted), the proposed replacement or note, and the transcript sentence that justifies it. Group by file. Add a separate short list of conflicts in `quilibrium-official/` or `discord/` that cannot be edited. Then STOP and wait. The user may approve all, some, or none.
+
+### 11c. Apply (only what was approved)
+
+- Custom docs: edit in place and anchor every new statement with an absolute date ("As of December 2026, ..."). Update the frontmatter `date` to the stream date. Keep the doc's existing structure and tone.
+- Older transcripts: add only the dated update note, nothing else.
+- Launch a reviewer agent that compares each edit with the new transcript and reports anything unsupported, overstated, or that changed true information. Fix what it finds.
+- In `../quily-chatbot`: check `git status`, stage only the edited files by name, `git pull --rebase`, commit (`docs: update docs from the YYYY-MM-DD livestream`), push to `main`, then `yarn ingest run` and `yarn ingest:count`. Same commit rules as Step 9.
+
+Report: the files changed, the commit, the ingestion outcome, and the official or Discord conflicts left for the Quilibrium team.
