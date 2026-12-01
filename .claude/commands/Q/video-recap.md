@@ -318,7 +318,9 @@ cd d:\GitHub\Quilibrium\q-stream-recap && python scripts/upload_to_youtube.py --
 
 The description comes from `_recap_short.md`, so it holds the short recap and the GitHub link. If authentication fails (expired token, browser sign-in needed), stop and tell the user. That needs them.
 
-On success, read `youtube_url` from `output/transcriptions/{file_prefix}_meta.json` and put it on the `▶️ Watch it on YouTube (English captions):` line of `_recap_short.md`. The uploaded description is not changed by this edit, and does not need to be: the script drops the watch lines from it.
+On success, read `youtube_url` from `output/transcriptions/{file_prefix}_meta.json` and put it on the `▶️ Watch it on YouTube (English captions):` line of `_recap_short.md`.
+
+The GitHub page must always carry the YouTube link too. Put the same URL on the `▶️ Watch it on YouTube (English captions):` line of the plain recap `{file_prefix}_recap.md`. The upload script also appends a `---` / `YouTube: <url>` footer to the end of the plain recap: delete that footer, since the link now sits on its proper line. Then regenerate the web page with `python scripts/recap_to_web.py output/recaps/{file_prefix}_recap.md` and check that `_recap_web.md` now shows the YouTube link. Both files go in the Step 10 commit. The uploaded description is not changed by this edit, and does not need to be: the script drops the watch lines from it.
 
 ## Step 9: Add the Transcript to Quily
 
@@ -332,7 +334,7 @@ The Quily chatbot answers questions from a knowledge base that includes the live
 
 ## Step 10: Hand Over
 
-Make the final commit and push to `main`, again staging by name: `output/recaps/{file_prefix}_recap_tweet.md`, `output/recaps/{file_prefix}_recap_short.md`, `output/transcriptions/{file_prefix}_meta.json` (it now holds the YouTube URL) and `output/transcriptions/{file_prefix}_transcript_clean.md` (its `youtube_url` is now filled). Same commit style as Step 6.
+Make the final commit and push to `main`, again staging by name: `output/recaps/{file_prefix}_recap.md` and `output/recaps/{file_prefix}_recap_web.md` (they now hold the YouTube link), `output/recaps/{file_prefix}_recap_tweet.md`, `output/recaps/{file_prefix}_recap_short.md`, `output/transcriptions/{file_prefix}_meta.json` (it now holds the YouTube URL) and `output/transcriptions/{file_prefix}_transcript_clean.md` (its `youtube_url` is now filled). Same commit style as Step 6.
 
 Then show the user, ready to copy:
 1. The tweet text, with its length.
