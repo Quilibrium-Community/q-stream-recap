@@ -47,7 +47,7 @@ terms:
     prompt: true
     note: S3-compatible storage. Official docs use QStorage.
   - term: QConsole
-    auto: [Q Console, Queue Console, Cue Console]
+    auto: [Q Console, Queue Console, Cue Console, QConsult]
     prompt: true
     note: Web console. Official docs use QConsole.
   - term: QKMS
@@ -81,6 +81,7 @@ terms:
     auto: [Quora Mobile, Quorum mobile]
     note: The mobile app.
   - term: Coppice
+    auto: [Copice, QCopice, Qopice]
     check: [Copis, COPIS, Coppis, Copeis]
     prompt: true
     note: Post-quantum E2EE chat SDK that replaces the Channels SDK. Spelling from the Quily Discord docs (2026-11).
@@ -148,7 +149,7 @@ terms:
 
   # Other networks and services mentioned in streams
   - term: Kaspa
-    auto: [Caspa]
+    auto: [Caspa, Kaspah]
     prompt: true
   - term: Bittensor
     auto: [Bit Tensor]
@@ -208,3 +209,29 @@ terms:
     note: Game engine.
   - term: Warpcast wallet
     check: [warplet]
+  - term: FFX
+    prompt: true
+    note: Lambda-style serverless functions service on QConsole, runs on MetaVM (stream 2026-12-01).
+  - term: Relational
+    note: SQL database service on QConsole, MySQL first (stream 2026-12-01).
+  - term: Snap Compute
+    prompt: true
+    note: Interactive shared VM primitive for Hypersnap snaps (stream 2026-12-01).
+  - term: Quilcast
+    check: [Quillcast]
+    note: Farcaster/Hypersnap client, not made by Quilibrium, Inc. Spelling from the Quily docs.
+  - term: VibeShift
+    note: Hypersnap client by MVR. Spelling from the Quily docs.
+  - term: ScyllaDB
+    auto: [SylaDB, Scylla DB]
+    note: Cassandra-compatible database.
+  - term: NTRU Prime
+    auto: [NtruePrime, Ntrue Prime]
+    note: Post-quantum KEM used by Quilibrium. "NTRU" alone also appears.
+  - term: CIRG
+    note: Cryptography Incident Review Group, reviewed Anthropic's lattice papers (2026-11-30).
+  - term: Astra 6.2
+    auto: [Astra 6-2]
+    note: AI model Cassie used in research (stream 2026-12-01). Confirmed by the user.
+  - term: Gemini Neon
+    note: Google Gemini model (stream 2026-12-01). Confirmed by the user.

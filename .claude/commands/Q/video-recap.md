@@ -199,17 +199,17 @@ Display to the user:
 1. The final recap content
 2. A summary of any corrections made during verification
 3. The file location: `output/recaps/{file_prefix}_recap.md`
-4. What happens next, in one line: "Reply 'approved' and I publish everything: GitHub page, tweet and chat texts, YouTube upload (unlisted), and the transcript into the Quily chatbot."
+4. What happens next, in one line: "Reply 'approved' and I publish everything: GitHub page, tweet and chat texts, YouTube upload (public), and the transcript into the Quily chatbot."
 
 Then STOP and wait. If the user asks for changes, edit the plain recap, re-run the checks that apply, and ask again.
 
 **The user's approval of the recap is the go-ahead for Steps 6 to 10.** They asked (2026-11-21) that everything be ready after the recap is approved, so do not ask again at each step. The approval covers exactly this and nothing more:
 - one commit and push to `main` of the recap files listed in Step 6
-- one YouTube upload of this video as **unlisted**
+- one YouTube upload of this video as **public**
 - one final commit and push of the short texts, metadata and clean transcript listed in Step 10
 - adding the clean transcript to the Quily chatbot repo and ingesting it, as described in Step 9
 
-It does not cover posting on X, Discord or Telegram, making the video public, or committing any other file. If a step fails, stop and report the error. Do not improvise a workaround and do not retry a publish blindly: check whether it took effect first.
+It does not cover posting on X, Discord or Telegram, or committing any other file. If a step fails, stop and report the error. Do not improvise a workaround and do not retry a publish blindly: check whether it took effect first.
 
 ## Step 6: Publish the Full Recap on GitHub
 
@@ -259,10 +259,13 @@ For X. It must fit in a single tweet, 280 characters, with the GitHub link insid
 ⦿ [Topic 3]
 
 📖 Full recap: [GitHub link]
+
+$QUIL
 ```
 
 Rules:
 - Use at most 3 topics, as short as possible. Cut topics before cutting the link.
+- Always end with the `$QUIL` cashtag on its own line. Never drop it to save space.
 - No hashtags, no @mentions unless they fit with room to spare.
 - X counts every URL as 23 characters, and emoji as 2.
 
@@ -307,10 +310,10 @@ Keep it under 2000 characters (the Discord message limit). Save to `output/recap
 
 ## Step 8: Upload to YouTube
 
-Follow `/Q:youtube-upload` Steps 2 and 3, with one change: do not wait for title approval. Generate the title by its rules (under 100 characters, ending with `- Live Stream with Cassandra Heart`), use it, and report it at the end. The upload is unlisted (the config default); never change it to public. Run:
+Follow `/Q:youtube-upload` Steps 2 and 3, with one change: do not wait for title approval. Generate the title by its rules (under 100 characters, ending with `- Live Stream with Cassandra Heart`), use it, and report it at the end. The upload is **public**: the user asked (2026-12-01) that the video goes live immediately. Pass `--privacy public` explicitly, because the config default is still unlisted for standalone uploads. Run:
 
 ```bash
-cd d:\GitHub\Quilibrium\q-stream-recap && python scripts/upload_to_youtube.py --title "<title>"
+cd d:\GitHub\Quilibrium\q-stream-recap && python scripts/upload_to_youtube.py --title "<title>" --privacy public
 ```
 
 The description comes from `_recap_short.md`, so it holds the short recap and the GitHub link. If authentication fails (expired token, browser sign-in needed), stop and tell the user. That needs them.
@@ -334,11 +337,10 @@ Make the final commit and push to `main`, again staging by name: `output/recaps/
 Then show the user, ready to copy:
 1. The tweet text, with its length.
 2. The Discord/Telegram text.
-3. The links: GitHub page, YouTube video (unlisted), and the title that was used.
+3. The links: GitHub page, YouTube video (public), and the title that was used.
 4. The Quily result: the commit in the Quily repo and the ingestion outcome.
 5. The terms you could not verify in Step 2b, if any, so the user can check them.
 
 List what is still manual:
 1. Post the tweet on X.
 2. After the stream video is on X, add its link to the `▶️ Watch it on X:` line of `_recap_short.md` before posting on Discord and Telegram.
-3. Make the YouTube video public if wanted.
