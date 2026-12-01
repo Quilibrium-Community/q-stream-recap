@@ -364,6 +364,8 @@ A new stream can add information to older docs, or make them wrong: a feature th
 
 ### 11a. Find candidates
 
+**Always check `docs/custom/Mainnet-Status-What-Is-Live.md`**, even if the search does not hit it. It is the doc Quily reads for "is X live?" questions, and nothing updates it automatically: only this step keeps it current. Update only what is live or not (services, bridge, transfers, rewards, releases), with a date. Leave out fast-changing numbers (provers, shards, frame times): `docs/custom/auto/Network-Health-Snapshot.md` refreshes those every day at 06:00 UTC.
+
 1. From `_transcript_clean.md`, list the checkable facts: version numbers, network stats, launch and release dates, feature status (live, coming, dropped), prices, supported chains or runtimes, design decisions, people and roles.
 2. For each fact, search `docs/custom/` and `docs/transcriptions/` (excluding the new file) for the same topic, with Grep on the names and key terms, not only on the exact wording.
 3. Read each hit in context and classify it:
